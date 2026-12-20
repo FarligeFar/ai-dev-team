@@ -95,3 +95,11 @@ Core prompts never depend on a specific IDE or agent harness. Optional, thin wir
 - [`adapters/copilot/`](./adapters/copilot/) — `.github/copilot-instructions.md` bridge for GitHub Copilot
 
 See [`docs/orchestration-guide.md`](./docs/orchestration-guide.md) for parallel collaboration patterns and [`docs/quota-tips.md`](./docs/quota-tips.md) for keeping token/quota usage lean.
+
+---
+
+## Optional Features (Disabled by Default)
+
+Decoupled, opt-in modules live in `features/`:
+
+- [`features/self-optimization/`](./features/self-optimization/) — Cuts recurring token usage by turning repeated tasks into verified, reusable scripts or playbooks, with automatic fallback to the frontier model on drift or uncertainty.

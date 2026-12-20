@@ -89,6 +89,8 @@ ai-dev-team/
 │   ├── antigravity/                 # Drop-in .agents/agents/, .agents/rules/, .agents/skills/
 │   ├── cursor/                      # .cursor/rules/ bridge
 │   └── copilot/                     # .github/copilot-instructions.md bridge
+├── features/                        # Optional, decoupled modules (disabled by default)
+│   └── self-optimization/           # Opt-in pattern crystallization loop & Optimizer role
 ├── docs/
 │   ├── orchestration-guide.md       # Collaborative patterns & optional runner commands
 │   └── quota-tips.md                # Practical tips for keeping multi-agent token/quota lean
@@ -115,6 +117,12 @@ ai-dev-team/
 - [Quota & Token Tips](./docs/quota-tips.md) — Keeping multi-agent runs fast, focused, and lean on subscription quotas.
 - [PR Checklist Playbook](./playbooks/pr-checklist.md) — Reusable pre-merge checklist.
 - [Demo Prompts](./examples/demo-prompts.md) — Ready-to-paste prompts for testing the team right away.
+
+---
+
+## Optional Features (Disabled by Default)
+
+- [Self-Optimization (`features/self-optimization/`)](./features/self-optimization/) — Decoupled, opt-in module that cuts recurring token usage by turning repeated tasks into verified, reusable scripts or playbooks (plus optional local models / Weight Space Programming research), with shadow-verification and automatic fallback on drift or uncertainty.
 
 ---
 
