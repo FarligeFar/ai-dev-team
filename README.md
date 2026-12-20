@@ -51,21 +51,24 @@ flowchart TB
 
 1. **Create your repo:** Click **Use this template** on GitHub (or clone `https://github.com/FarligeFar/ai-dev-team`).
 2. **Fill in Project Context:** Open [`AGENTS.md`](./AGENTS.md) and update the 5 placeholders (name, stack, test/lint/build commands).
-3. **Optional — enable an adapter** for your editor or agent CLI:
-   - **Google Antigravity:**
-     ```bash
-     cp -r adapters/antigravity/.agents .
-     ```
-   - **Cursor:**
-     ```bash
-     cp -r adapters/cursor/.cursor .
-     ```
-   - **GitHub Copilot:**
-     ```bash
-     cp -r adapters/copilot/.github .
-     ```
-   - **Claude Code / OpenAI Codex / others:** Already reads `AGENTS.md` (and `CLAUDE.md` bridges directly with `@AGENTS.md`).
+3. **Optional — enable an adapter** if your tool uses its own config folder (see [How Tools Connect to `AGENTS.md`](#how-tools-connect-to-agentsmd) below).
 4. **Run your first team task:** Pick a copy-paste prompt from [`examples/demo-prompts.md`](./examples/demo-prompts.md).
+
+---
+
+## How Tools Connect to `AGENTS.md`
+
+`AGENTS.md` is the single source of truth. Everything else is a **thin, optional bridge** that points back to it—so rules are never duplicated:
+
+| Tool | How It Connects | Setup |
+| :--- | :--- | :--- |
+| **OpenAI Codex / Zed / others** | Reads `AGENTS.md` natively | None |
+| **Claude Code** | Looks for `CLAUDE.md` at the repo root—the included 1-line `@AGENTS.md` file imports `AGENTS.md` automatically (safe to delete if unused) | None |
+| **Google Antigravity** | Reads `AGENTS.md` natively; optional `.agents/` adapter adds custom agents, rules, and skills | `cp -r adapters/antigravity/.agents .` |
+| **Cursor** | Optional `.cursor/rules/` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | `cp -r adapters/cursor/.cursor .` |
+| **GitHub Copilot** | Optional `.github/copilot-instructions.md` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | `cp -r adapters/copilot/.github .` |
+
+*(You can safely ignore or delete any bridge/adapter for tools you don't use—the core contract lives solely in `AGENTS.md`, `roles/`, and `playbooks/`.)*
 
 ---
 
@@ -77,7 +80,6 @@ ai-dev-team/
 ├── CLAUDE.md                        # 1-line compatibility bridge: @AGENTS.md
 ├── README.md                        # Pitch, collaborative Mermaid diagram, 60s quickstart
 ├── LICENSE                          # MIT
-├── CONTRIBUTING.md                  # Guide for contributing new roles/adapters
 ├── roles/                           # Tool-agnostic plain Markdown role prompts
 │   ├── architect.md                 # System design, APIs, implementation plan
 │   ├── engineer.md                  # Focused feature implementation
@@ -125,10 +127,6 @@ ai-dev-team/
 - [Self-Optimization (`features/self-optimization/`)](./features/self-optimization/) — Decoupled, opt-in module that cuts recurring token usage by turning repeated tasks into verified, reusable scripts or playbooks (plus optional local models / Weight Space Programming research), with shadow-verification and automatic fallback on drift or uncertainty.
 
 ---
-
-## Contributing
-
-Contributions for new roles, playbooks, and thin tool adapters are welcome! See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## License
 
