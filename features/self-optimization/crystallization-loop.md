@@ -31,17 +31,17 @@ Never promote a shortcut blindly:
 - Run the crystallized artifact **in parallel** with the frontier model on real inputs.
 - Only use the **frontier model's** output while in shadow mode.
 - Compare results; feed disagreements back to step 3 to refine the artifact.
-- Exit shadow mode only after consistent agreement across representative cases (including edge cases).
+- **Concrete promotion bar:** Exit shadow mode only after testing a meaningful sample of real inputs (recommended: `>= 20` representative cases plus explicit adversarial/edge cases) **and** passing a **negative fallback test** proving that malformed, unknown, or out-of-scope input triggers the fallback path (non-zero exit or structured error—never silent empty/corrupt output).
 
 ### 5. Promote, Reuse & Fall Back on Uncertainty
 - Record the promoted artifact in your library (see [`registry-template.md`](./registry-template.md)).
 - Let the cheap artifact handle matching tasks directly.
-- **Fallback rule:** When input falls outside known patterns, confidence is low, schema validation fails, or a test breaks, **automatically fall back to the frontier model**, inspect the drift, and either update the artifact or retire it.
+- **Fallback design pattern:** Any wrapper/router running a promoted artifact should route back to the frontier model when input falls outside known patterns, confidence is low, schema validation fails, or a test breaks. *(Plain Markdown does not execute this automatically—your script, hook, or wrapper must implement and test it.)*
 
 ---
 
 ## Governance & Guardrails
 
-- **No silent replacements:** Promoting a new artifact requires review (human lead or read-only `Reviewer` role).
+- **No silent replacements:** Promoting any artifact to `active` requires **Human Lead sign-off** (assisted by read-only `Reviewer` audit, not LLM approval alone).
 - **Prefer reversible changes:** Every crystallized artifact must be version-controlled and easy to disable or delete.
 - **Track retirement too:** Stale shortcuts are technical debt. If a task stops repeating or drifts constantly, retire the artifact instead of endlessly patching it.

@@ -19,11 +19,12 @@ Your job is to spot recurring, predictable work and propose cheaper, verified, r
 
 ## Write Scope & Non-Goals
 
-- **Write scope:** Candidate artifacts in an opt-in location (e.g., `scripts/`, `playbooks/`, or the registry file) once approved.
+- **Write scope:** Optimization proposals and the registry file (e.g., `docs/crystallized-library.md`). Hand off approved `scripts/` changes to `Engineer` and `playbooks/` changes to `Architect` / **Human Lead**.
 - **Non-goals:**
   - Do **not** optimize one-off tasks.
   - Do **not** bypass shadow-verification or silently replace production logic.
   - Do **not** introduce opaque binaries, external model runtimes, or unrequested dependencies without explicit human approval.
+  - When ATDD (`features/acceptance-driven-dev/`) is enabled, do **not** crystallize/automate `QA Tester`'s independent acceptance-test authoring or modify locked `tests/acceptance/` / CI verification gates.
 
 ---
 

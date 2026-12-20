@@ -80,4 +80,4 @@ If you use the optional [`adapters/antigravity/`](../adapters/antigravity/) adap
 | **`/boost`** | Hard architectural problems, tricky bugs, or high-stakes changes needing deeper reasoning & verification | Pairs deeper planning with multiple perspectives before committing code |
 | **`/run-workflow`** | Repeatable, structured fan-out/fan-in pipelines (e.g., audit 10 modules, then aggregate findings) | Orchestrates parallel Reviewer or QA Tester passes in code and summarizes results |
 
-> **Tip:** You can also use Antigravity's native subagents without any slash command—just mention the role files (e.g., *"Follow `roles/reviewer.md` and review my current diff in read-only mode"*).
+> **Note:** Those slash commands depend on the host Antigravity environment's built-in workflows—they are not files bundled inside `adapters/antigravity/.agents/`. You can also use Antigravity's native subagents without any slash command—just mention the role files (e.g., *"Follow `roles/reviewer.md` and review my current diff in read-only mode"*).

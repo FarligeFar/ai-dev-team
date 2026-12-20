@@ -37,10 +37,10 @@ Full role definitions live in [`roles/`](./roles/) as plain Markdown prompts.
 
 | Role | Prompt File | Primary Scope | Write Access |
 | :--- | :--- | :--- | :--- |
-| **Architect** | [`roles/architect.md`](./roles/architect.md) | System design, API contracts, data models, implementation plans, trade-off analysis | Docs / plans / specs only (no production code unless asked) |
+| **Architect** | [`roles/architect.md`](./roles/architect.md) | System design, API contracts, data models, implementation plans, trade-off analysis | Docs / plans / specs only (switch to `Engineer` only if Human Lead asks) |
 | **Engineer** | [`roles/engineer.md`](./roles/engineer.md) | Focused feature implementation, bug fixes, refactoring within agreed scope | Full repository write access |
-| **Reviewer** | [`roles/reviewer.md`](./roles/reviewer.md) | Diff review, security audit, correctness, edge cases, maintainability checks | **Read-only** (reports findings; does not silently rewrite code) |
-| **QA Tester** | [`roles/qa-tester.md`](./roles/qa-tester.md) | Test suites, reproduction cases, regression checks, UI / browser verification | Test files & QA reports (no production fixes unless asked) |
+| **Reviewer** | [`roles/reviewer.md`](./roles/reviewer.md) | Diff review, security audit, shortcut/gaming audit, edge cases, maintainability checks | **Read-only** (reports findings; switch roles only if Human Lead asks) |
+| **QA Tester** | [`roles/qa-tester.md`](./roles/qa-tester.md) | Test suites, reproduction cases, regression checks, UI / browser verification | Test files & QA reports (never edits production code inside this role) |
 
 ---
 
@@ -49,7 +49,7 @@ Full role definitions live in [`roles/`](./roles/) as plain Markdown prompts.
 Every role MUST follow these rules:
 
 1. **Stay in scope.** Do not refactor unrelated code, rename public APIs, or add unrequested dependencies.
-2. **Verify before claiming done.** Run the relevant test, lint, or build command and report the exact output. Never say "should work" when you can verify.
+2. **Verify before claiming done.** Run **all** configured test, lint/typecheck, **and** build commands from **Project Context** and report exact commands, exit codes, and concise results (or explicitly state why a command could not run). Never say "should work" when you can verify.
 3. **Never touch secrets.** Do not commit API keys, tokens, credentials, `.env` files, or hard-coded secrets.
 4. **No destructive git commands** (`push --force`, `reset --hard`, branch deletion) without explicit human approval.
 5. **Surface assumptions clearly.** If a requirement is ambiguous, state the assumption or ask before implementing.
@@ -57,11 +57,13 @@ Every role MUST follow these rules:
 7. **Evidence-based feedback.** When reviewing or reporting bugs, cite exact file paths, line numbers, reproduction steps, and concrete risk—avoid vague nitpicks.
 8. **Respect repo conventions.** Match existing naming, formatting, error-handling, and architectural patterns.
 
+> **Defense-in-Depth Note:** Plain-Markdown role boundaries (`read-only`, `no secrets`, `no destructive git`) are **prompt-level conventions**, not hard security locks. For technical enforcement, pair this repo with host-runner tool permissions, `.gitignore`, secret scanning, and Git branch protections.
+
 ---
 
 ## Shared Artifacts & Handoff Format
 
-When passing work between roles (or summarizing a task for a human), use this concise structure:
+When passing work between roles (or summarizing a task for a human), use this concise structure. Role-specific output templates in `roles/*.md` extend this shared baseline with role-specific fields:
 
 ```markdown
 ### Summary
@@ -102,4 +104,5 @@ See [`docs/orchestration-guide.md`](./docs/orchestration-guide.md) for parallel 
 
 Decoupled, opt-in modules live in `features/`:
 
-- [`features/self-optimization/`](./features/self-optimization/) — Cuts recurring token usage by turning repeated tasks into verified, reusable scripts or playbooks, with automatic fallback to the frontier model on drift or uncertainty.
+- [`features/self-optimization/`](./features/self-optimization/) — Cuts recurring token usage by turning repeated tasks into verified, reusable scripts or playbooks, with shadow-verification and a fallback-on-drift design pattern.
+- [`features/acceptance-driven-dev/`](./features/acceptance-driven-dev/) — Opt-in ATDD workflow where `QA Tester` writes locked black-box acceptance tests **before** `Engineer` writes production code, verified red-on-base → green-on-change.

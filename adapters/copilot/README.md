@@ -4,13 +4,9 @@ Thin `.github/copilot-instructions.md` bridge that points GitHub Copilot back to
 
 ## Quick Enable
 
-From your repository root:
+Copy `adapters/copilot/.github/copilot-instructions.md` into your repository's `.github/` directory (creating `.github/` if it does not exist yet).
 
-```bash
-cp -r adapters/copilot/.github .
-```
-
-> **Note:** If your repository already has a `.github/` folder (e.g., workflows or templates), copying merges `.github/copilot-instructions.md` without deleting existing files—just double-check you don't overwrite an existing `copilot-instructions.md`.
+> **Warning:** Do **not** blindly overwrite an existing `.github/` folder or `.github/copilot-instructions.md`—merge manually if you already have Copilot instructions, or if you have ATDD's `.github/CODEOWNERS` or `.github/workflows/` in place. On Windows PowerShell, `cp -r` can also error or overwrite existing files when the target `.github/` folder already exists.
 
 ## What's Included
 

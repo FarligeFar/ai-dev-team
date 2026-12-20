@@ -8,7 +8,7 @@ An **opt-in, fully decoupled** module that lets an AI dev team gradually reduce 
 
 ## Core Idea
 
-Instead of paying frontier-model tokens to solve the same task hundreds of times, the team uses a **5-step crystallization loop** with shadow-testing and automatic fallback on uncertainty:
+Instead of paying frontier-model tokens to solve the same task hundreds of times, the team uses a **5-step crystallization loop** with shadow-testing and a fallback-on-drift design pattern:
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ See [`crystallization-loop.md`](./crystallization-loop.md) for the full procedur
 ## How to Enable (Opt-In)
 
 1. **Copy the registry template** into your project (e.g., `docs/crystallized-library.md` or `.ai/crystallized-library.md`) from [`registry-template.md`](./registry-template.md).
-2. **Add one opt-in line** to your `AGENTS.md` under a new `Optional Features` section:
+2. **Add one opt-in line** to your `AGENTS.md` under `Optional Features (Disabled by Default)`:
    ```markdown
    - **Self-Optimization (enabled):** Follow `features/self-optimization/crystallization-loop.md` and track promoted artifacts in `docs/crystallized-library.md`.
    ```

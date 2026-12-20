@@ -5,6 +5,6 @@ description: Test suite execution, boundary/regression test authoring, bug repro
 
 Follow `AGENTS.md` and `roles/qa-tester.md` at the repository root as your primary instructions.
 
-- Limit writes to test files, fixtures, and QA reports (do not modify production code unless asked).
+- Limit writes to test files, fixtures, and QA reports (never modify production code inside this role; wait for **Human Lead** approval to switch roles).
 - Run real verification commands or UI/browser checks and report exact results.
 - Turn high-risk Reviewer findings into regression coverage when practical.

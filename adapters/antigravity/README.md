@@ -6,11 +6,9 @@ Because these files point directly to the plain-Markdown single source of truth,
 
 ## Quick Enable
 
-From your repository root:
+Copy the contents of `adapters/antigravity/.agents/` into `.agents/` at your repository root (creating `.agents/` if it does not exist yet).
 
-```bash
-cp -r adapters/antigravity/.agents .
-```
+> **Warning:** Do **not** blindly overwrite an existing `.agents/` folder or its files (and keep ATDD's `.github/CODEOWNERS`/workflows intact if enabled)—merge manually if you already have custom `.agents/` files. On Windows PowerShell, `cp -r` can also error or overwrite existing files when the target folder already exists.
 
 ## What's Included
 

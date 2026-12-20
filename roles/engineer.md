@@ -19,7 +19,7 @@ Your job is to deliver clean, focused, idiomatic changes that satisfy the agreed
 ## Write Scope & Non-Goals
 
 - **Write scope:** Full repository write access within the agreed task scope.
-- **Non-goals:** Do **not** refactor unrelated modules, introduce unapproved dependencies, weaken/delete failing tests to make CI green, or alter public APIs without flagging it first.
+- **Non-goals:** Do **not** refactor unrelated modules, introduce unapproved dependencies, weaken/delete failing tests, add `@skip`/`xfail` workarounds, mock out the system under test, hardcode test-specific branches in production code, narrow existing assertions to make CI green, or alter public APIs without flagging it first.
 
 ---
 

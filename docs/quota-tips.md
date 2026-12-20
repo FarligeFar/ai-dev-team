@@ -4,13 +4,13 @@ Multi-agent workflows multiply both speed and token consumption. These practical
 
 ---
 
-## 1. Match Team Size to Task Size
+## 1. Match Team Size to Risk & Blast Radius (Not File Count)
 
-| Task Size | Recommended Roles | Why |
+| Risk / Blast Radius | Recommended Roles | Why |
 | :--- | :--- | :--- |
-| Tiny fix (1–2 files, obvious) | Engineer only | Avoids 3× overhead for trivial edits |
-| Medium feature (3–8 files) | Engineer + Reviewer | Catches bugs without full Architect ceremony |
-| Large / risky / ambiguous | Architect + Engineer + Reviewer + QA | Prevents expensive rework and regressions |
+| Low risk (typos, docs, trivial UI copy) | `Engineer` only | Avoids 3× overhead for non-functional edits |
+| Medium risk (isolated feature, low blast radius) | `Engineer` + `Reviewer` | Catches bugs without full `Architect` ceremony |
+| High risk (auth, SQL, secrets, billing, public APIs, even in 1 file) | `Architect` + `Engineer` + `Reviewer` + `QA Tester` | Prevents expensive rework and security/data regressions |
 
 ## 2. Keep `AGENTS.md` and Rules Lean
 

@@ -4,11 +4,9 @@ Thin `.cursor/rules/` bridge that points Cursor back to [`AGENTS.md`](../../AGEN
 
 ## Quick Enable
 
-From your repository root:
+Copy `adapters/cursor/.cursor/rules/agents.mdc` into `.cursor/rules/` at your repository root (creating `.cursor/rules/` if it does not exist yet).
 
-```bash
-cp -r adapters/cursor/.cursor .
-```
+> **Warning:** Do **not** blindly overwrite an existing `.cursor/` folder or existing rules (and keep ATDD's `.github/CODEOWNERS`/workflows intact if enabled)—merge manually if you already have `.cursor/rules/` files. On Windows PowerShell, `cp -r` can also error or overwrite existing files when the target folder already exists.
 
 ## What's Included
 

@@ -2,7 +2,7 @@
 
 A public, vendor-neutral **GitHub Template Repository** for running a collaborative multi-agent software development team—powered by plain Markdown.
 
-Works out of the box with **Google Antigravity**, **Cursor**, **Claude Code**, **GitHub Copilot**, **OpenAI Codex**, **Zed**, **JetBrains**, **VS Code**, **Neovim**, and any tool that can read Markdown files.
+Works with **Google Antigravity**, **Cursor**, **Claude Code**, **GitHub Copilot**, **OpenAI Codex**, **Zed**, **JetBrains**, **VS Code**, **Neovim**, and any tool that can read Markdown files (natively via `AGENTS.md`/`CLAUDE.md`, or via optional one-step adapters).
 
 ---
 
@@ -42,7 +42,7 @@ flowchart TB
     Engineer <-->|"Review findings & fixes"| Reviewer
     Engineer <-->|"Repro steps & test gaps"| QA
     Architect <-->|"Acceptance criteria & edge cases"| QA
-    Reviewer -.->|"Parallel security / API audit"| Architect
+    Reviewer <-.->|"Early security / API audit"| Architect
 ```
 
 ---
@@ -54,19 +54,23 @@ flowchart TB
 3. **Optional — enable an adapter** if your tool uses its own config folder (see [How Tools Connect to `AGENTS.md`](#how-tools-connect-to-agentsmd) below).
 4. **Run your first team task:** Pick a copy-paste prompt from [`examples/demo-prompts.md`](./examples/demo-prompts.md).
 
+> **Adding to an existing repo?** Copy `AGENTS.md`, `roles/`, `playbooks/`, and only the adapter(s) you use.
+
 ---
 
 ## How Tools Connect to `AGENTS.md`
 
 `AGENTS.md` is the single source of truth. Everything else is a **thin, optional bridge** that points back to it—so rules are never duplicated:
 
-| Tool | How It Connects | Setup |
+| Tool | How It Connects | Setup (Optional) |
 | :--- | :--- | :--- |
 | **OpenAI Codex / Zed / others** | Reads `AGENTS.md` natively | None |
 | **Claude Code** | Looks for `CLAUDE.md` at the repo root—the included 1-line `@AGENTS.md` file imports `AGENTS.md` automatically (safe to delete if unused) | None |
-| **Google Antigravity** | Reads `AGENTS.md` natively; optional `.agents/` adapter adds custom agents, rules, and skills | `cp -r adapters/antigravity/.agents .` |
-| **Cursor** | Optional `.cursor/rules/` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | `cp -r adapters/cursor/.cursor .` |
-| **GitHub Copilot** | Optional `.github/copilot-instructions.md` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | `cp -r adapters/copilot/.github .` |
+| **Google Antigravity** | Reads `AGENTS.md` natively; optional `.agents/` adapter adds custom agents, rules, and skills | Copy `.agents/` to repo root ([guide](./adapters/antigravity/README.md)) |
+| **Cursor** | Optional `.cursor/rules/` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | Copy `.cursor/` to repo root ([guide](./adapters/cursor/README.md)) |
+| **GitHub Copilot** | Optional `.github/copilot-instructions.md` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | Merge `copilot-instructions.md` into `.github/` ([guide](./adapters/copilot/README.md)) |
+
+*(Do not blindly overwrite an existing `.github/copilot-instructions.md`, `.cursor/`, or `.agents/` folder—merge manually if you already have one. On Windows PowerShell, `cp -r` can also error or overwrite existing files inside `.github/`.)*
 
 *(You can safely ignore or delete any bridge/adapter for tools you don't use—the core contract lives solely in `AGENTS.md`, `roles/`, and `playbooks/`.)*
 
@@ -78,7 +82,7 @@ flowchart TB
 ai-dev-team/
 ├── AGENTS.md                        # Open-standard core contract, role map & guardrails
 ├── CLAUDE.md                        # 1-line compatibility bridge: @AGENTS.md
-├── README.md                        # Pitch, collaborative Mermaid diagram, 60s quickstart
+├── README.md                        # Overview, team diagram, and quickstart
 ├── LICENSE                          # MIT
 ├── roles/                           # Tool-agnostic plain Markdown role prompts
 │   ├── architect.md                 # System design, APIs, implementation plan
@@ -92,7 +96,8 @@ ai-dev-team/
 │   ├── cursor/                      # .cursor/rules/ bridge
 │   └── copilot/                     # .github/copilot-instructions.md bridge
 ├── features/                        # Optional, decoupled modules (disabled by default)
-│   └── self-optimization/           # Opt-in pattern crystallization loop & Optimizer role
+│   ├── self-optimization/           # Opt-in pattern crystallization loop & Optimizer role
+│   └── acceptance-driven-dev/       # Opt-in ATDD workflow + optional GitHub enforcement templates
 ├── docs/
 │   ├── orchestration-guide.md       # Collaborative patterns & optional runner commands
 │   └── quota-tips.md                # Practical tips for keeping multi-agent token/quota lean
@@ -111,11 +116,13 @@ ai-dev-team/
 | [Reviewer](./roles/reviewer.md) | Diff, security, correctness & edge-case audit | Read-only |
 | [QA Tester](./roles/qa-tester.md) | Test suites, repro cases & UI/browser verification | Tests / QA reports |
 
+> **Note:** Markdown role limits (including `Read-Only`) are prompt-level rules—pair them with your editor/runner permissions or Git branch protections for hard enforcement (see [`AGENTS.md`](./AGENTS.md)).
+
 ---
 
 ## Docs & Guides
 
-- [Orchestration Guide](./docs/orchestration-guide.md) — Parallel patterns and bidirectional feedback loops (including optional Antigravity workflows like `/teamwork`, `/swarm`, `/boost`, and `/run-workflow`).
+- [Orchestration Guide](./docs/orchestration-guide.md) — Parallel patterns, bidirectional feedback loops, and optional runner mappings.
 - [Quota & Token Tips](./docs/quota-tips.md) — Keeping multi-agent runs fast, focused, and lean on subscription quotas.
 - [PR Checklist Playbook](./playbooks/pr-checklist.md) — Reusable pre-merge checklist.
 - [Demo Prompts](./examples/demo-prompts.md) — Ready-to-paste prompts for testing the team right away.
@@ -124,7 +131,8 @@ ai-dev-team/
 
 ## Optional Features (Disabled by Default)
 
-- [Self-Optimization (`features/self-optimization/`)](./features/self-optimization/) — Decoupled, opt-in module that cuts recurring token usage by turning repeated tasks into verified, reusable scripts or playbooks (plus optional local models / Weight Space Programming research), with shadow-verification and automatic fallback on drift or uncertainty.
+- [Self-Optimization (`features/self-optimization/`)](./features/self-optimization/README.md) — Decoupled, opt-in module that cuts recurring token usage by turning repeated tasks into verified, reusable scripts or playbooks (plus optional local models), with shadow-verification and a fallback-on-drift design pattern.
+- [Acceptance-Driven Development (`features/acceptance-driven-dev/`)](./features/acceptance-driven-dev/README.md) — Decoupled, opt-in ATDD workflow where `QA Tester` writes locked black-box acceptance tests **before** `Engineer` implements, with red-on-base proof and optional `CODEOWNERS` / GitHub Actions templates.
 
 ---
 
