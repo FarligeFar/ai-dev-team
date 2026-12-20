@@ -54,7 +54,7 @@ flowchart TB
 3. **Optional — enable an adapter** if your tool uses its own config folder (see [How Tools Connect to `AGENTS.md`](#how-tools-connect-to-agentsmd) below).
 4. **Run your first team task:** Pick a copy-paste prompt from [`examples/demo-prompts.md`](./examples/demo-prompts.md).
 
-> **Adding to an existing repo?** Follow the [Brownfield Bootstrap Playbook](./playbooks/bootstrap.md) to copy `AGENTS.md`, `roles/`, `playbooks/`, and only the adapter(s) you use without clobbering existing configs.
+> **Adding to an existing repo?** Follow the [Brownfield Bootstrap Playbook](./playbooks/bootstrap.md) to copy `AGENTS.md`, `roles/`, `playbooks/`, `docs/`, and only the adapter(s) you use without clobbering existing configs.
 
 ---
 

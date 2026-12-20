@@ -1,0 +1,144 @@
+name: Check Docs
+
+on:
+  push:
+    paths:
+      - "**/*.md"
+      - ".github/workflows/check-docs.yml"
+  pull_request:
+    paths:
+      - "**/*.md"
+      - ".github/workflows/check-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check fenced code blocks, relative links, and anchors
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          ROOT = Path(".").resolve()
+          FENCE_RE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
+          HEADING_RE = re.compile(r"^[ ]{0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*$")
+          INLINE_CODE_RE = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)")
+          LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+          MD_LINK_TEXT_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+
+          def iter_md_files():
+              for path in sorted(ROOT.rglob("*.md")):
+                  if ".git" in path.parts:
+                      continue
+                  yield path
+
+          def parse_lines_and_check_fences(path):
+              text = path.read_text(encoding="utf-8")
+              non_fenced = []
+              fence_char = None
+              fence_len = 0
+              fence_start = 0
+              errors = []
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  m = FENCE_RE.match(line)
+                  if m:
+                      marker = m.group(1)
+                      if fence_char is None:
+                          fence_char = marker[0]
+                          fence_len = len(marker)
+                          fence_start = lineno
+                      elif marker[0] == fence_char and len(marker) >= fence_len and line.strip() == marker:
+                          fence_char = None
+                          fence_len = 0
+                      continue
+                  if fence_char is None:
+                      non_fenced.append((lineno, line))
+              if fence_char is not None:
+                  errors.append(f"{path.relative_to(ROOT)}:{fence_start}: unclosed fenced code block")
+              return non_fenced, errors
+
+          def slugify(heading):
+              text = MD_LINK_TEXT_RE.sub(r"\1", heading)
+              text = text.replace("`", "").strip().lower()
+              text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
+              text = text.replace(" ", "-")
+              return text
+
+          def collect_headings(non_fenced):
+              slugs = set()
+              counts = {}
+              for _, line in non_fenced:
+                  m = HEADING_RE.match(line)
+                  if not m:
+                      continue
+                  base = slugify(m.group(1))
+                  n = counts.get(base, 0)
+                  counts[base] = n + 1
+                  slugs.add(base if n == 0 else f"{base}-{n}")
+              return slugs
+
+          files = list(iter_md_files())
+          parsed = {}
+          headings = {}
+          errors = []
+          links_checked = 0
+          anchors_checked = 0
+
+          for f in files:
+              non_fenced, f_errors = parse_lines_and_check_fences(f)
+              parsed[f] = non_fenced
+              headings[f] = collect_headings(non_fenced)
+              errors.extend(f_errors)
+
+          for f in files:
+              rel_f = f.relative_to(ROOT)
+              for lineno, line in parsed[f]:
+                  cleaned = INLINE_CODE_RE.sub("", line)
+                  for m in LINK_RE.finditer(cleaned):
+                      raw = m.group(1).strip()
+                      if not raw or raw.startswith(("http://", "https://", "mailto:")):
+                          continue
+                      target_part = raw.split()[0]
+                      if "#" in target_part:
+                          path_str, anchor = target_part.split("#", 1)
+                      else:
+                          path_str, anchor = target_part, ""
+                      path_str = unquote(path_str)
+                      anchor = unquote(anchor).lower()
+                      links_checked += 1
+                      if not path_str:
+                          target = f
+                      else:
+                          target = (f.parent / path_str).resolve()
+                          if not target.is_relative_to(ROOT):
+                              errors.append(f"{rel_f}:{lineno}: link escapes repo root '{raw}'")
+                              continue
+                          if not target.exists():
+                              errors.append(f"{rel_f}:{lineno}: broken relative link '{raw}'")
+                              continue
+                      if anchor and target.is_file() and target.suffix.lower() == ".md":
+                          anchors_checked += 1
+                          if anchor not in headings.get(target, set()):
+                              errors.append(
+                                  f"{rel_f}:{lineno}: broken anchor '#{anchor}' in '{target.relative_to(ROOT)}'"
+                              )
+
+          print(f"Checked {len(files)} Markdown files, {links_checked} relative links, {anchors_checked} anchors.")
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}")
+              sys.exit(1)
+          print("OK: 0 errors.")
+          PY
