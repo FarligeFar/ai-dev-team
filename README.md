@@ -60,7 +60,7 @@ flowchart TB
 
 ## How Tools Connect to `AGENTS.md`
 
-`AGENTS.md` is the single source of truth. Everything else is a **thin, optional bridge** that points back to it—so rules are never duplicated:
+`AGENTS.md` is the single source of truth. Everything else is a **thin, optional bridge** that points back to it—so rules are never duplicated and upstream updates to `AGENTS.md`, `roles/`, or `playbooks/` apply without re-copying adapters:
 
 | Tool | How It Connects | Setup (Optional) |
 | :--- | :--- | :--- |
@@ -70,7 +70,7 @@ flowchart TB
 | **Cursor** | Optional `.cursor/rules/` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | Copy `.cursor/` to repo root ([guide](./adapters/cursor/README.md)) |
 | **GitHub Copilot** | Optional `.github/copilot-instructions.md` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | Merge `copilot-instructions.md` into `.github/` ([guide](./adapters/copilot/README.md)) |
 
-*(Do not blindly overwrite an existing `.github/copilot-instructions.md`, `.claude/`, `.cursor/`, or `.agents/` folder—merge manually if you already have one. On Windows PowerShell, `cp -r` can also error or overwrite existing files when the target folder already exists.)*
+*(Do not blindly overwrite an existing `.github/copilot-instructions.md`, `.claude/`, `.cursor/`, or `.agents/` folder—merge manually if you already have one, and keep ATDD's `.github/CODEOWNERS` and `.github/workflows/` intact if enabled. On Windows PowerShell, `cp -r` can also error or overwrite existing files when the target folder already exists.)*
 
 *(You can safely ignore or delete any bridge/adapter for tools you don't use—the core contract lives solely in `AGENTS.md`, `roles/`, and `playbooks/`.)*
 

@@ -23,7 +23,7 @@ Copy-paste any prompt below to test `ai-dev-team` immediately in **any** AI codi
 ## 3. Collaborative Feature Build (Bidirectional Loop)
 
 > Using `AGENTS.md` as our shared contract, build `<describe feature>`:
-> 1. Have **Engineer** (`roles/engineer.md`) implement the minimal working slice and run the project's test/lint commands.
+> 1. Have **Engineer** (`roles/engineer.md`) implement the minimal working slice and run the verification commands from `AGENTS.md`.
 > 2. In parallel once the diff is ready, have **Reviewer** (`roles/reviewer.md`, read-only) audit the diff and **QA Tester** (`roles/qa-tester.md`) verify acceptance criteria and add/run tests.
 > 3. Feed any Blocker/Important findings or failing tests back to **Engineer** to fix, then re-verify.
 > Summarize using the handoff format in `AGENTS.md`.
@@ -51,3 +51,5 @@ If you copied `adapters/antigravity/.agents` into your repo root, you can also r
 - **`/teamwork`** + *"Build `<feature>` using our `.agents/agents/` team (Architect, Engineer, Reviewer, QA Tester) with parallel review and QA feedback loops."*
 - **`/swarm`** + *"Split `<large task>` into independent slices for parallel Engineers, plus a read-only Reviewer and QA Tester sharing updates until verified."*
 - **`/boost`** + *"Investigate and fix `<tricky bug>` using Architect trade-offs, minimal Engineer fix, and Reviewer verification."*
+
+For structured fan-out/fan-in pipelines (such as **`/run-workflow`**) and full runner mappings, see [`docs/orchestration-guide.md`](../docs/orchestration-guide.md#optional-runner-mapping-google-antigravity).

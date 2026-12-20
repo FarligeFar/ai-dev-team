@@ -5,12 +5,23 @@ alwaysApply: true
 
 # ai-dev-team Bridge
 
-Always follow `AGENTS.md` at the repository root as the single source of truth for project context, shared guardrails, and handoff format.
+Read `AGENTS.md` at the repository root first as the single source of truth for project context, shared guardrails, and handoff format.
+
+## Always-On Guardrails (Intentional Copy)
+
+- Run **all** configured test, lint/typecheck, and build commands from `AGENTS.md` and report commands + exit codes before claiming done.
+- **Reviewer** is strictly read-only unless the **Human Lead** explicitly authorizes a role switch.
+- Never add `@skip`/`xfail` workarounds, weaken/delete failing tests, or mock the system under test.
+- For PRs / merge readiness ("can we ship?", "LGTM?", "PR ready?"), the author completes Section 1 only and must not self-certify Sections 2–3.
+
+## Collaborative Roles
 
 When asked to act in a specific role (or run multiple roles in parallel), read and follow the matching plain-Markdown prompt:
 - **Architect:** `roles/architect.md` (design/plans only)
 - **Engineer:** `roles/engineer.md` (focused implementation)
-- **Reviewer:** `roles/reviewer.md` (strictly read-only audit)
+- **Reviewer:** `roles/reviewer.md` (strictly read-only audit unless the **Human Lead** explicitly authorizes a role switch)
 - **QA Tester:** `roles/qa-tester.md` (tests & verification)
 
-For pre-merge checks, follow `playbooks/pr-checklist.md`.
+## Pre-Merge Verification
+
+When reviewing a pull request, checking merge readiness, or asked "can we ship?" / "LGTM?", follow `playbooks/pr-checklist.md`.

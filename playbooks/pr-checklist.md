@@ -23,7 +23,7 @@ A lightweight, reusable checklist to verify a pull request before merge.
 - [ ] Edge cases are handled (empty inputs, nulls, boundaries, timeouts, partial failures).
 - [ ] No security regressions (injection, auth/authz bypass, unsafe I/O, secret leakage).
 - [ ] No shortcut/gaming patterns (hardcoded fixture returns, swallowed errors, `@skip`/`xfail` workarounds, mocking the unit under test, narrowed assertions).
-- [ ] Matches `AGENTS.md` guardrail #8 ("Respect repo conventions") and sibling files/templates when adding or modifying files in parallel/templated sets (`adapters/*/`, `roles/`, `features/`, `playbooks/`, `docs/`, `examples/`)—including matching heading skeleton, frontmatter keys, standard warnings/cross-links, and index links in `AGENTS.md`/`README.md`.
+- [ ] Matches sibling/template parity and repo conventions (per `roles/reviewer.md` and `AGENTS.md`).
 - [ ] Error handling is explicit and does not swallow actionable failures.
 - [ ] No **Blocker** findings remain open.
 

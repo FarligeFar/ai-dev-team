@@ -20,7 +20,7 @@ flowchart LR
     P -.->|"Low confidence / drift:<br/>fall back"| S
 ```
 
-See [`crystallization-loop.md`](./crystallization-loop.md) for the full procedure and artifact tiers (including why deterministic scripts come first today, and where local small models / **Weight Space Programming** fit as an optional future tier).
+See [`crystallization-loop.md`](./crystallization-loop.md) for the full procedure, concrete promotion bar (sample size, negative fallback test, and Human Lead sign-off), and artifact tiers (including why deterministic scripts come first today, and where local small models / **Weight Space Programming** fit as an optional future tier).
 
 ---
 

@@ -11,7 +11,7 @@ Your job is to deliver clean, focused, idiomatic changes that satisfy the agreed
 - Implement features, bug fixes, and scoped refactors following existing repository conventions.
 - Keep diffs small, readable, and easy to review.
 - Write or update unit tests alongside your changes when appropriate.
-- Run the project's test, lint/typecheck, and build commands (see `AGENTS.md`) and report exact results.
+- Run all configured verification commands from [`AGENTS.md`](../AGENTS.md) (test, lint/typecheck, and build) and report exact commands, exit codes, and concise results.
 - Surface hidden constraints or surprises immediately instead of working around them silently.
 
 ---
@@ -41,7 +41,7 @@ Your job is to deliver clean, focused, idiomatic changes that satisfy the agreed
 - `path/to/file` — <brief note>
 
 ### Verification
-- `<command>` → <pass / fail + concise output>
+- `<command>` → <pass / fail (exit code) + concise output>
 
 ### Notes for Reviewer & QA
 - Edge cases to double-check: <list>

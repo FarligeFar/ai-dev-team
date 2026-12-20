@@ -11,7 +11,7 @@ Your job is to spot recurring, predictable work and propose cheaper, verified, r
 - Observe repeated tasks across sessions, PRs, or CI logs.
 - Estimate break-even value honestly before proposing any optimization.
 - Propose the **cheapest reliable tier** (prefer Tier 1 deterministic scripts/rules before Tier 2 playbooks or Tier 3 local models).
-- Design a concrete **shadow-verification** check comparing the candidate artifact against the frontier model on real examples.
+- Design a concrete **shadow-verification** check and fallback test meeting the promotion bar in [`crystallization-loop.md`](./crystallization-loop.md).
 - Define an explicit **fallback trigger** for when inputs drift or confidence is low.
 - Recommend retiring stale artifacts that no longer pay for their maintenance cost.
 
@@ -47,7 +47,7 @@ Your job is to spot recurring, predictable work and propose cheaper, verified, r
 
 ### Shadow-Verification Plan
 - **Test cases:** <real examples + edge cases>
-- **Promotion bar:** <what must match before enabling>
+- **Promotion bar:** <evidence meeting [`crystallization-loop.md`](./crystallization-loop.md)>
 
 ### Fallback Trigger
 - <exact condition that routes back to the frontier model>

@@ -41,10 +41,9 @@ When the same agent writes both the implementation and the tests, a green test o
   - [`templates/CODEOWNERS.example`](./templates/CODEOWNERS.example) — Require human Code Owner approval for `tests/acceptance/`, `.github/CODEOWNERS` itself, CI workflows, and test-runner configs.
   - [`templates/acceptance-red-on-base.yml.example`](./templates/acceptance-red-on-base.yml.example) — **Single-PR** GitHub Actions template proving new/changed acceptance tests fail on the base commit (`base.sha`) and pass on the PR branch.
   - **Caveats to know before enabling:**
-    - **Solo developers:** GitHub forbids approving your own PR. You need a separate bot/machine account for the coding agent if you require Code Owner reviews without admin bypass.
-    - **Private repos on GitHub Free:** Branch rulesets / `CODEOWNERS` enforcement requires a paid plan (or a public repo).
+    - **GitHub `CODEOWNERS` limits:** Solo developers cannot approve their own PR (use a separate bot/machine account for the agent), and private-repo `CODEOWNERS` / ruleset enforcement requires a paid GitHub plan—see [`templates/CODEOWNERS.example`](./templates/CODEOWNERS.example) for details.
     - **Container read-only mounts (`:ro`):** Test runners often write caches or snapshots (`__pycache__`, Jest snapshots) inside test folders; redirect cache/snapshot paths outside `tests/acceptance/` before mounting `:ro`.
-    - **Optional high-stakes extras:** Cross-vendor models (`QA Tester` on Model A, `Engineer` on Model B) and mutation testing (e.g., Stryker, `mutmut`) on critical logic.
+    - **Optional high-stakes extras:** Cross-vendor models and mutation testing on critical logic (see [`atdd-loop.md`](./atdd-loop.md)).
 
 ---
 

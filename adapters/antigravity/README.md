@@ -6,7 +6,7 @@ Thin `.agents/` workspace configuration that wires [`AGENTS.md`](../../AGENTS.md
 
 Copy the contents of `adapters/antigravity/.agents/` into `.agents/` at your repository root (creating `.agents/` if it does not exist yet).
 
-> **Warning:** Do **not** blindly overwrite an existing `.agents/` folder or its files (and keep ATDD's `.github/CODEOWNERS` and workflows intact if enabled)—merge manually if you already have custom `.agents/` files. On Windows PowerShell, unguarded recursive copy commands (such as `cp -r`) can error or overwrite existing files when the target folder already exists.
+> **Warning:** If `.agents/` already exists, merge manually (do not blindly overwrite); see [`README.md`](../../README.md#how-tools-connect-to-agentsmd) for Windows PowerShell `cp -r` and ATDD `.github/` caveats.
 
 ## What's Included
 
@@ -21,8 +21,7 @@ Copy the contents of `adapters/antigravity/.agents/` into `.agents/` at your rep
 
 ## Notes
 
-- Because these wrappers point directly to the plain-Markdown files, updating `AGENTS.md`, `roles/`, or `playbooks/` updates your Antigravity setup automatically.
-- All role boundaries (including Reviewer staying strictly read-only) are prompt-level unless reinforced by runner permissions or Git branch/CODEOWNERS protections.
-- Once enabled, host slash commands work smoothly with this setup: `/teamwork` (coordinated multi-role execution), `/swarm` (parallel peer workers on a shared board), `/boost` (deep planning and multi-perspective verification), and `/run-workflow` (structured fan-out/fan-in workflows).
+- Host Antigravity slash commands (such as `/teamwork`, `/swarm`, `/boost`, and `/run-workflow`) pair with this setup—see the canonical list in [`docs/orchestration-guide.md`](../../docs/orchestration-guide.md#optional-runner-mapping-google-antigravity).
+- See [`AGENTS.md`](../../AGENTS.md#shared-guardrails) (Defense-in-Depth Note) for pairing prompt-level boundaries with runner permissions or Git branch/`CODEOWNERS` protections.
 
 See [`docs/orchestration-guide.md`](../../docs/orchestration-guide.md) and [`docs/quota-tips.md`](../../docs/quota-tips.md) for parallel workflow and quota tips.

@@ -31,7 +31,7 @@ Never promote a shortcut blindly:
 - Run the crystallized artifact **in parallel** with the frontier model on real inputs.
 - Only use the **frontier model's** output while in shadow mode.
 - Compare results; feed disagreements back to step 3 to refine the artifact.
-- **Concrete promotion bar:** Exit shadow mode only after testing a meaningful sample of real inputs (recommended: `>= 20` representative cases plus explicit adversarial/edge cases) **and** passing a **negative fallback test** proving that malformed, unknown, or out-of-scope input triggers the fallback path (non-zero exit or structured error—never silent empty/corrupt output).
+- **Concrete promotion bar:** Exit shadow mode only after testing a meaningful sample of real inputs (recommended: `>= 20` representative cases plus explicit adversarial/edge cases), passing a **negative fallback test** proving that malformed, unknown, or out-of-scope input triggers the fallback path (non-zero exit or structured error—never silent empty/corrupt output), **and** receiving **Human Lead sign-off** (see Governance below).
 
 ### 5. Promote, Reuse & Fall Back on Uncertainty
 - Record the promoted artifact in your library (see [`registry-template.md`](./registry-template.md)).

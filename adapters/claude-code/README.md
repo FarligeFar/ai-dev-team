@@ -6,7 +6,7 @@ Thin `.claude/agents/` subagent definitions that wire [`AGENTS.md`](../../AGENTS
 
 Copy the four `.md` files from `adapters/claude-code/.claude/agents/` into `.claude/agents/` at your repository root (creating `.claude/agents/` if it does not exist yet).
 
-> **Warning:** Do **not** blindly overwrite an existing `.claude/` folder, `settings.json`, or custom `.claude/agents/` files (and keep ATDD's `.github/CODEOWNERS` and workflows intact if enabled)—merge manually and copy only the agent files you need. On Windows PowerShell, unguarded recursive copy commands (such as `cp -r`) can error or overwrite existing files when the target folder already exists.
+> **Warning:** If `.claude/` (or `settings.json` / `.claude/agents/`) already exists, merge manually and copy only what you need (do not blindly overwrite); see [`README.md`](../../README.md#how-tools-connect-to-agentsmd) for Windows PowerShell `cp -r` and ATDD `.github/` caveats.
 
 ## What's Included
 
@@ -20,7 +20,6 @@ Copy the four `.md` files from `adapters/claude-code/.claude/agents/` into `.cla
 ## Notes
 
 - The repository root already includes [`CLAUDE.md`](../../CLAUDE.md) (`@AGENTS.md`), so Claude Code automatically imports `AGENTS.md` (covering [`playbooks/pr-checklist.md`](../../playbooks/pr-checklist.md)) even without `.claude/agents/`.
-- Because the wrappers point directly to [`AGENTS.md`](../../AGENTS.md) and [`roles/`](../../roles/), upstream prompt updates apply without re-copying `.claude/agents/`.
 - If newly copied subagents do not appear immediately in Claude Code, reload or restart your Claude Code session so it rescans `.claude/agents/`.
 
 See [`docs/orchestration-guide.md`](../../docs/orchestration-guide.md) and [`docs/quota-tips.md`](../../docs/quota-tips.md) for parallel workflow and quota tips.

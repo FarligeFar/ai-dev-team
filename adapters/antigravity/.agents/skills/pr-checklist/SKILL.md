@@ -14,5 +14,5 @@ Execute the reusable workflow defined in `playbooks/pr-checklist.md` using the s
 
 1. Read `AGENTS.md` and `playbooks/pr-checklist.md` (and inspect the full branch diff with `git diff <base>...HEAD` plus `git status`).
 2. Run **Reviewer** (`roles/reviewer.md`, read-only) and **QA Tester** (`roles/qa-tester.md`) checks in parallel whenever possible.
-3. Run the verification commands specified in `AGENTS.md` and capture exact pass/fail results.
+3. Run all configured verification commands from `AGENTS.md` (test, lint/typecheck, and build) and capture exact commands, exit codes, and pass/fail results.
 4. Return a single concise summary with verdict (`READY` / `NOT READY`), remaining **Blocker** / **Important** items, and completed checklist status.
