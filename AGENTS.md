@@ -84,6 +84,7 @@ When passing work between roles (or summarizing a task for a human), use this co
 
 ## Reusable Playbooks
 
+- [`playbooks/bootstrap.md`](./playbooks/bootstrap.md) — Safe, low-token checklist for adopting `ai-dev-team` in an existing repository.
 - [`playbooks/pr-checklist.md`](./playbooks/pr-checklist.md) — Pre-merge readiness checklist across Engineer, Reviewer, and QA Tester.
 
 ---

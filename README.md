@@ -54,7 +54,7 @@ flowchart TB
 3. **Optional — enable an adapter** if your tool uses its own config folder (see [How Tools Connect to `AGENTS.md`](#how-tools-connect-to-agentsmd) below).
 4. **Run your first team task:** Pick a copy-paste prompt from [`examples/demo-prompts.md`](./examples/demo-prompts.md).
 
-> **Adding to an existing repo?** Copy `AGENTS.md`, `roles/`, `playbooks/`, and only the adapter(s) you use.
+> **Adding to an existing repo?** Follow the [Brownfield Bootstrap Playbook](./playbooks/bootstrap.md) to copy `AGENTS.md`, `roles/`, `playbooks/`, and only the adapter(s) you use without clobbering existing configs.
 
 ---
 
@@ -90,6 +90,7 @@ ai-dev-team/
 │   ├── reviewer.md                  # Read-only diff, security & edge-case audit
 │   └── qa-tester.md                 # Test suites & UI/browser verification
 ├── playbooks/                       # Reusable multi-step workflows
+│   ├── bootstrap.md
 │   └── pr-checklist.md
 ├── adapters/                        # Thin, optional tool-specific wiring
 │   ├── antigravity/                 # Drop-in .agents/agents/, .agents/rules/, .agents/skills/
@@ -125,6 +126,7 @@ ai-dev-team/
 
 - [Orchestration Guide](./docs/orchestration-guide.md) — Parallel patterns, bidirectional feedback loops, and optional runner mappings.
 - [Quota & Token Tips](./docs/quota-tips.md) — Keeping multi-agent runs fast, focused, and lean on subscription quotas.
+- [Brownfield Bootstrap Playbook](./playbooks/bootstrap.md) — Safe, low-token checklist for adopting `ai-dev-team` in an existing repo.
 - [PR Checklist Playbook](./playbooks/pr-checklist.md) — Reusable pre-merge checklist.
 - [Demo Prompts](./examples/demo-prompts.md) — Ready-to-paste prompts for testing the team right away.
 
