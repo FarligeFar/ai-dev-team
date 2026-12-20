@@ -93,6 +93,7 @@ When passing work between roles (or summarizing a task for a human), use this co
 Core prompts never depend on a specific IDE or agent harness. Optional, thin wiring lives in [`adapters/`](./adapters/):
 
 - [`adapters/antigravity/`](./adapters/antigravity/) — Drop-in `.agents/` layout for Google Antigravity (`agents/`, `rules/`, `skills/`)
+- [`adapters/claude-code/`](./adapters/claude-code/) — Optional `.claude/agents/` subagents for Claude Code (alongside root `CLAUDE.md`)
 - [`adapters/cursor/`](./adapters/cursor/) — `.cursor/rules/` bridge for Cursor
 - [`adapters/copilot/`](./adapters/copilot/) — `.github/copilot-instructions.md` bridge for GitHub Copilot
 

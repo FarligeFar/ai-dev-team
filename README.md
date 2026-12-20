@@ -13,7 +13,7 @@ Most multi-agent setups either lock you into one proprietary IDE/framework or fo
 `ai-dev-team` takes a simpler approach:
 - **Plain Markdown is the single source of truth.** Core roles, guardrails, and playbooks live in `AGENTS.md`, `roles/`, and `playbooks/`.
 - **Collaborative, not waterfall.** Agents work in parallel and exchange bidirectional feedback around `AGENTS.md`.
-- **Thin, optional adapters.** Tool-specific wiring (Antigravity `.agents/`, Cursor `.cursor/rules/`, Copilot `.github/copilot-instructions.md`) sits cleanly in `adapters/` so you only copy what you use.
+- **Thin, optional adapters.** Tool-specific wiring (Antigravity `.agents/`, Claude Code `.claude/agents/`, Cursor `.cursor/rules/`, Copilot `.github/copilot-instructions.md`) sits cleanly in `adapters/` so you only copy what you use.
 - **Stack-agnostic starter.** Click **Use this template**, fill in 5 lines in `AGENTS.md`, and start shipping.
 
 ---
@@ -65,12 +65,12 @@ flowchart TB
 | Tool | How It Connects | Setup (Optional) |
 | :--- | :--- | :--- |
 | **OpenAI Codex / Zed / others** | Reads `AGENTS.md` natively | None |
-| **Claude Code** | Looks for `CLAUDE.md` at the repo root—the included 1-line `@AGENTS.md` file imports `AGENTS.md` automatically (safe to delete if unused) | None |
+| **Claude Code** | Looks for `CLAUDE.md` at the repo root—the included 1-line `@AGENTS.md` file imports `AGENTS.md` automatically (safe to delete if unused) | Optional: copy `.claude/agents/` for subagents ([guide](./adapters/claude-code/README.md)) |
 | **Google Antigravity** | Reads `AGENTS.md` natively; optional `.agents/` adapter adds custom agents, rules, and skills | Copy `.agents/` to repo root ([guide](./adapters/antigravity/README.md)) |
 | **Cursor** | Optional `.cursor/rules/` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | Copy `.cursor/` to repo root ([guide](./adapters/cursor/README.md)) |
 | **GitHub Copilot** | Optional `.github/copilot-instructions.md` bridge referencing `AGENTS.md`, `roles/`, and `playbooks/` | Merge `copilot-instructions.md` into `.github/` ([guide](./adapters/copilot/README.md)) |
 
-*(Do not blindly overwrite an existing `.github/copilot-instructions.md`, `.cursor/`, or `.agents/` folder—merge manually if you already have one. On Windows PowerShell, `cp -r` can also error or overwrite existing files inside `.github/`.)*
+*(Do not blindly overwrite an existing `.github/copilot-instructions.md`, `.claude/`, `.cursor/`, or `.agents/` folder—merge manually if you already have one. On Windows PowerShell, `cp -r` can also error or overwrite existing files when the target folder already exists.)*
 
 *(You can safely ignore or delete any bridge/adapter for tools you don't use—the core contract lives solely in `AGENTS.md`, `roles/`, and `playbooks/`.)*
 
@@ -93,6 +93,7 @@ ai-dev-team/
 │   └── pr-checklist.md
 ├── adapters/                        # Thin, optional tool-specific wiring
 │   ├── antigravity/                 # Drop-in .agents/agents/, .agents/rules/, .agents/skills/
+│   ├── claude-code/                 # Optional .claude/agents/ subagent definitions
 │   ├── cursor/                      # .cursor/rules/ bridge
 │   └── copilot/                     # .github/copilot-instructions.md bridge
 ├── features/                        # Optional, decoupled modules (disabled by default)

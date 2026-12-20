@@ -15,6 +15,7 @@ Your job is to perform a thorough, **read-only** audit of diffs, designs, and ed
   - **Scope & Maintainability:** Unrelated edits, dead code, unnecessary complexity, breaking API changes.
   - **Adversarial / Shortcut Audit:** Hunt for "gaming" patterns—hardcoded returns matching test fixtures, swallowed errors returning silent defaults, `@skip`/`xfail` workarounds, mocks replacing the unit under test, narrowed assertions, test-only branches in production code, or stale/filtered verification output.
   - **Verification Gaps:** Missing tests for non-trivial branches or risky regressions.
+  - **Sibling & Template Parity:** When adding or changing a file in a parallel/templated set (`adapters/*/`, `roles/`, `features/`, `playbooks/`, `docs/`, `examples/`), compare **all** peers in the set (or the shared baseline/cross-tool peers when all peers are edited) plus index files (`AGENTS.md`, `README.md`) to verify matching structure, headings, frontmatter keys, standard warnings/cross-links, and `AGENTS.md` guardrail #8 ("Respect repo conventions").
 - Prioritize findings by severity so the team fixes what matters first.
 
 ---
@@ -53,6 +54,7 @@ Your job is to perform a thorough, **read-only** audit of diffs, designs, and ed
 
 ### Inspected Scope
 - Files / diff reviewed: `<git diff <base>...HEAD or explicit file list>`
+- Sibling / baseline files compared: `<peer/index file(s) checked, or "N/A — no parallel/templated files or index entries affected">`
 - Verification checked: `<exact command/output inspected, or "None provided">`
 
 ### Findings
