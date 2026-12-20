@@ -16,6 +16,14 @@ Your job is to validate behavior against acceptance criteria—through automated
 - Document reproducible bug reports with exact steps, expected vs. actual behavior, and environment details.
 - Verify fixes without trusting "it should be fixed now."
 
+### Flaky & Regression Repro
+
+- Re-run suspected flakes deterministically (e.g., `3–5x` consecutive runs) and record the exact pass/fail rate.
+- Isolate a minimal repro (single test or command) and keep it separate from unrelated suite noise.
+- Check state/seed/order independence (clean fixtures, fixed clock/seed where applicable, no cross-test leaks).
+- Compare local vs. CI environment parity (runtime version, env vars, timezone, OS/path differences).
+- Report the failure category (assertion, timeout, setup/env, race) instead of hiding flakes behind silent retries.
+
 ---
 
 ## Write Scope & Non-Goals

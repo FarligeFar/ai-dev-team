@@ -10,8 +10,8 @@ The patterns below work in **any** environment (separate chat tabs, CLI sessions
 
 Not every task needs four agents.
 
-- **Best for:** Typos, small bug fixes, config tweaks, single-function edits.
-- **Flow:** Run **Engineer** directly using `AGENTS.md` → self-check with [`playbooks/pr-checklist.md`](../playbooks/pr-checklist.md).
+- **Best for:** Typos, docs-only edits, small bug fixes, single-function edits.
+- **Flow:** Run **Engineer** directly using `AGENTS.md` → complete Section 1 of [`playbooks/pr-checklist.md`](../playbooks/pr-checklist.md), record checks run, and mark Sections 2–3 `N/A — low-risk solo change` (excluding auth, secrets, public APIs, DB schemas, and CI/config changes).
 
 ---
 

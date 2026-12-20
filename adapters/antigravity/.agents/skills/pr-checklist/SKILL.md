@@ -12,7 +12,8 @@ Execute the reusable workflow defined in `playbooks/pr-checklist.md` using the s
 
 ## Steps
 
-1. Read `AGENTS.md` and `playbooks/pr-checklist.md` (and inspect the full branch diff with `git diff <base>...HEAD` plus `git status`).
-2. Run **Reviewer** (`roles/reviewer.md`, read-only) and **QA Tester** (`roles/qa-tester.md`) checks in parallel whenever possible.
-3. Run all configured verification commands from `AGENTS.md` (test, lint/typecheck, and build) and capture exact commands, exit codes, and pass/fail results.
-4. Return a single concise summary with verdict (`READY` / `NOT READY`), remaining **Blocker** / **Important** items, and completed checklist status.
+1. Read `AGENTS.md` and `playbooks/pr-checklist.md` (inspect `git diff <base>...HEAD`, e.g., `origin/main...HEAD`, plus `git status`).
+2. Enforce separation: the author (`Engineer`) completes Section 1 only and must **not** self-certify Sections 2–3—except docs-only or tiny low-risk solo changes (excluding auth, secrets, public APIs, DB schemas, CI/config), which complete Section 1, record checks run, and mark Sections 2–3 `N/A — low-risk solo change`.
+3. Otherwise run **Reviewer** (`roles/reviewer.md`, read-only) and **QA Tester** (`roles/qa-tester.md`) in parallel; run all configured test, lint/typecheck, and build commands from `AGENTS.md` with exact commands, exit codes, and results.
+4. Check Section 4 optional-feature gates if enabled in `AGENTS.md` (ATDD receipt & `tests/acceptance/` untouched; Self-Optimization shadow-verify, fallback test, and sign-off).
+5. Return a concise summary with verdict (`READY` / `NOT READY`), remaining **Blocker** / **Important** items, and checklist status. Any QA `FAIL` or unchecked item in Sections 1–3 without an explicit Human Lead waiver forces `NOT READY`.
