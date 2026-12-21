@@ -12,12 +12,25 @@ Copy the contents of `adapters/antigravity/.agents/` into `.agents/` at your rep
 
 | Item / Role | Source | Tool / Enforcement | Notes |
 | :--- | :--- | :--- | :--- |
-| `architect` (`.agents/agents/architect.md`) | [`roles/architect.md`](../../roles/architect.md) | **Prompt-level** (workspace subagent wrapper) | Docs, specs, API contracts, and parallelizable plans only; no hard tool allowlist in the wrapper. |
-| `engineer` (`.agents/agents/engineer.md`) | [`roles/engineer.md`](../../roles/engineer.md) | **Prompt-level** (workspace subagent wrapper) | Focused feature implementation, bug fixes, and running `AGENTS.md` verification commands. |
-| `reviewer` (`.agents/agents/reviewer.md`) | [`roles/reviewer.md`](../../roles/reviewer.md) | **Prompt-level** (**read-only** by instruction; pair with runner permissions if available) | Diff, security, correctness, and edge-case audit with `file:line` evidence. |
-| `qa-tester` (`.agents/agents/qa-tester.md`) | [`roles/qa-tester.md`](../../roles/qa-tester.md) | **Prompt-level** (workspace subagent wrapper) | Test execution, boundary/regression tests, bug reproduction, and UI/browser verification; production code stays untouched by prompt rule. |
-| `team-protocol.md` (`.agents/rules/team-protocol.md`) | [`AGENTS.md`](../../AGENTS.md), [`roles/`](../../roles/) | **Prompt-level** (workspace rule) | Reinforces single source of truth, parallel collaboration, role write boundaries, optional-feature limits, shared handoff format, and verification gate. |
+| `architect` (`.agents/agents/architect.md`) | [`roles/architect.md`](../../roles/architect.md) | **Prompt-level** (direct invoke is **read-only**; no documented write/exec frontmatter key in `agy-customizations`) | Docs, specs, API contracts, and parallelizable plans only; use `define_subagent` with `EnableWriteTools: true` only when persisting specs/ADRs. |
+| `engineer` (`.agents/agents/engineer.md`) | [`roles/engineer.md`](../../roles/engineer.md) | **Prompt-level** (direct invoke is **read-only**; no documented write/exec frontmatter key in `agy-customizations`) | Focused feature implementation, bug fixes, and verification commands; register via `define_subagent` (`EnableWriteTools: true`) or run in the main session. |
+| `reviewer` (`.agents/agents/reviewer.md`) | [`roles/reviewer.md`](../../roles/reviewer.md) | **Read-only** (direct invoke or `define_subagent` with `EnableWriteTools: false`) | Diff, security, correctness, and edge-case audit with `file:line` evidence; parent supplies `git diff <base>...HEAD` and `git status`. |
+| `qa-tester` (`.agents/agents/qa-tester.md`) | [`roles/qa-tester.md`](../../roles/qa-tester.md) | **Prompt-level** (direct invoke is **read-only**; no documented write/exec frontmatter key in `agy-customizations`) | Test execution, boundary/regression tests, bug reproduction, and UI/browser checks; register via `define_subagent` (`EnableWriteTools: true`). |
+| `team-protocol.md` (`.agents/rules/team-protocol.md`) | [`AGENTS.md`](../../AGENTS.md), [`roles/`](../../roles/) | **Prompt-level** (workspace rule) | Reinforces single source of truth, parallel collaboration, role write boundaries, `define_subagent` runtime wiring, handoff format, and verification gate. |
 | `pr-checklist` (`.agents/skills/pr-checklist/SKILL.md`) | [`playbooks/pr-checklist.md`](../../playbooks/pr-checklist.md) | **Prompt-level** (on-demand skill) | Runs scope hygiene, parallel `Reviewer` + `QA Tester` checks, and `AGENTS.md` verification commands to return a `READY` / `NOT READY` verdict. |
+
+### Runtime Tool Wiring (`define_subagent`)
+
+Because Antigravity spawns direct `.agents/agents/*.md` invocations read-only, coordinators should register subagents at runtime with `define_subagent`:
+
+| Role | `EnableWriteTools` | `EnableMCPTools` | `EnableSubagentTools` |
+| :--- | :--- | :--- | :--- |
+| `engineer` | `true` *(or main session for solo edits)* | `false` | `false` |
+| `qa-tester` | `true` | `true` *(only when UI/browser MCP checks are needed)* | `false` |
+| `reviewer` | `false` *(true read-only; parent passes `git diff <base>...HEAD` & `git status`)* | `false` | `false` |
+| `architect` | `false` *(`true` only when persisting specs/ADRs)* | `false` | `false` *(`true` only when explicitly designated Team Lead)* |
+
+> **Trade-off Note:** `EnableWriteTools: true` is a coarse boolean that bundles file writes and shell execution—always check `git diff`/`git status` after `qa-tester` or doc-writing `architect` runs. Re-check this adapter if a future Antigravity release documents a write/exec frontmatter schema for `.agents/agents/*.md`.
 
 ## Notes
 
